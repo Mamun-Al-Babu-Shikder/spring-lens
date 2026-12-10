@@ -54,5 +54,5 @@ public interface DataSourceInfoRepository
      * @return the requested page of {@link ConnectionPoolSnapshot} records; never {@code null}
      * @throws IllegalArgumentException if dataSourceId is null or blank, or if pageRequest is null
      */
-    PageResponse<ConnectionPoolSnapshot> findConnectionPoolSnapshot(String dataSourceId, PageRequest pageRequest);
+    PageResponse<ConnectionPoolSnapshot> findConnectionPoolSnapshots(String dataSourceId, PageRequest pageRequest);
 }

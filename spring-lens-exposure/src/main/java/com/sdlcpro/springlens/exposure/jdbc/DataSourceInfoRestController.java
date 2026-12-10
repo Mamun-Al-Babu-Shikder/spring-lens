@@ -32,7 +32,7 @@ public class DataSourceInfoRestController {
             value = "/{dataSourceId}/connection-pool-snapshot",
             produces = SpringLensMediaType.APPLICATION_SPRING_LENS_JSON_VALUE
     )
-    public ResponseEntity<?> getConnectionPoolSnapshot(
+    public ResponseEntity<?> getConnectionPoolSnapshots(
             @PathVariable("dataSourceId") String dataSourceId,
             @RequestParam(value = "pageNumber", defaultValue = "0") int pageNumber,
             @RequestParam(value = "pageSize", defaultValue = "100") int pageSize) {
@@ -42,7 +42,7 @@ public class DataSourceInfoRestController {
         );
 
         return ApiResponseHandler.handle(
-                () -> this.dataSourceInfoRepository.findConnectionPoolSnapshot(dataSourceId, pageRequest)
+                () -> this.dataSourceInfoRepository.findConnectionPoolSnapshots(dataSourceId, pageRequest)
         );
     }
 }

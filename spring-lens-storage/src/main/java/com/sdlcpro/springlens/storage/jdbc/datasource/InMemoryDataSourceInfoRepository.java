@@ -76,7 +76,7 @@ public class InMemoryDataSourceInfoRepository implements DataSourceInfoRepositor
     }
 
     @Override
-    public PageResponse<ConnectionPoolSnapshot> findConnectionPoolSnapshot(String dataSourceId, PageRequest pageRequest) {
+    public PageResponse<ConnectionPoolSnapshot> findConnectionPoolSnapshots(String dataSourceId, PageRequest pageRequest) {
         if (dataSourceId == null || !this.connectionPoolSnapshotsMap.containsKey(dataSourceId)) {
             return new PageResponse<>(List.of(), pageRequest, 0L);
         }
